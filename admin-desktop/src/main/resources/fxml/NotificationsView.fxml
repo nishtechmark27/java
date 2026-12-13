@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.NotificationsController"
+      spacing="18">
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        <Label text="Sent &amp; System Notifications" styleClass="section-title"/>
+        <TableView fx:id="notificationsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTarget" text="Recipient" prefWidth="150"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="120"/>
+                <TableColumn fx:id="colTitle" text="Title" prefWidth="200"/>
+                <TableColumn fx:id="colBody" text="Message" prefWidth="320"/>
+                <TableColumn fx:id="colDate" text="Sent At" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="card" prefWidth="350" spacing="12">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label text="Send Notification (FCM + In-App)" styleClass="section-title"/>
+        <VBox spacing="4">
+            <Label text="Target User UID (or ALL for broadcast)" style="-fx-font-weight: 600;"/>
+            <TextField fx:id="userIdField" text="ALL" promptText="ALL or customer UID"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Type" style="-fx-font-weight: 600;"/>
+            <ComboBox fx:id="typeBox" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Title *" style="-fx-font-weight: 600;"/>
+            <TextField fx:id="titleField" promptText="Weekend EV Offer"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Message *" style="-fx-font-weight: 600;"/>
+            <TextArea fx:id="bodyArea" prefRowCount="4" promptText="Write announcement or customer update..."/>
+        </VBox>
+        <Button text="Send Notification" styleClass="btn-primary" maxWidth="Infinity" onAction="#onSend"/>
+    </VBox>
+</HBox>

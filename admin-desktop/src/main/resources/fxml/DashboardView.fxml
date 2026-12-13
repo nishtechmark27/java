@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.driverent.admin.ui.DashboardController"
+            fitToWidth="true" hbarPolicy="NEVER">
+    <VBox spacing="20">
+        <!-- KPI Row -->
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <VBox styleClass="kpi-card" spacing="6" GridPane.columnIndex="0">
+                <Label text="NET REVENUE" styleClass="kpi-label"/>
+                <Label fx:id="kpiRevenueLabel" text="₹0" styleClass="kpi-value"/>
+                <Label text="Captured payments minus refunds" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="kpi-card" spacing="6" GridPane.columnIndex="1">
+                <Label text="ACTIVE RENTALS" styleClass="kpi-label"/>
+                <Label fx:id="kpiActiveRentalsLabel" text="0" styleClass="kpi-value"/>
+                <Label text="Vehicles currently on road" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="kpi-card" spacing="6" GridPane.columnIndex="2">
+                <Label text="FLEET UTILIZATION" styleClass="kpi-label"/>
+                <Label fx:id="kpiUtilizationLabel" text="0%" styleClass="kpi-value"/>
+                <Label fx:id="kpiFleetSubLabel" text="0 active vehicles" styleClass="muted-text"/>
+            </VBox>
+
+            <VBox styleClass="kpi-card" spacing="6" GridPane.columnIndex="3">
+                <Label text="PENDING APPROVALS" styleClass="kpi-label"/>
+                <Label fx:id="kpiPendingLabel" text="0" styleClass="kpi-value" style="-fx-text-fill: #2563EB;"/>
+                <Label text="Awaiting admin review" styleClass="muted-text"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Charts Row -->
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="60"/>
+                <ColumnConstraints percentWidth="40"/>
+            </columnConstraints>
+
+            <VBox styleClass="card" spacing="12" GridPane.columnIndex="0">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Revenue by Vehicle Category" styleClass="section-title"/>
+                <BarChart fx:id="revenueBarChart" prefHeight="260" legendVisible="false" animated="false">
+                    <xAxis><CategoryAxis label="Category"/></xAxis>
+                    <yAxis><NumberAxis label="Revenue (₹)"/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox styleClass="card" spacing="12" GridPane.columnIndex="1">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Fleet Status Breakdown" styleClass="section-title"/>
+                <PieChart fx:id="fleetPieChart" prefHeight="260" animated="false"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Recent Bookings & Quick Actions -->
+        <VBox styleClass="card" spacing="12">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Recent &amp; Pending Bookings" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="loadingStatusLabel" text="" styleClass="muted-text"/>
+            </HBox>
+
+            <TableView fx:id="recentBookingsTable" prefHeight="270">
+                <columns>
+                    <TableColumn fx:id="colCode" text="Code" prefWidth="130"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="170"/>
+                    <TableColumn fx:id="colVehicle" text="Vehicle" prefWidth="220"/>
+                    <TableColumn fx:id="colDates" text="Rental Dates" prefWidth="190"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="105"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                    <TableColumn fx:id="colActions" text="Quick Action" prefWidth="170"/>
+                </columns>
+                <placeholder>
+                    <Label text="No bookings found yet." styleClass="muted-text"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DriveRent</string>
+    <string name="demo_banner_text">DEMO PREVIEW MODE — Add google-services.json for live Firebase sync</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_notifications">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="terms_content">1. Rental Eligibility\nRenters must hold a valid driver license and meet minimum age requirements (21+). Account verification may be required before vehicle handover.\n\n2. Pricing, Taxes &amp; Security Deposit\nAll displayed daily rates exclude applicable taxes unless specified. Weekly rentals (7+ days) qualify for configured multi-day discounts. A refundable security deposit is authorized prior to pickup and released upon damage-free return.\n\n3. Cancellation Policy\nCancellations made within the configured free cancellation window before pickup receive a full refund. Late cancellations incur the policy fee percentage on rental subtotal.\n\n4. Vehicle Care &amp; Return\nVehicles must be returned at the agreed location and time with equivalent fuel/charge level. Late returns or damage may result in additional charges deducted from the security deposit.</string>
+    <string name="privacy_content">1. Data We Collect\nDriveRent India collects your name, email, +91 phone number, Indian address &amp; PIN code, driver license details, booking history, and device notification token solely to operate vehicle rentals.\n\n2. Storage &amp; Security\nAll data is transmitted over TLS and stored in Google Cloud Firestore and Firebase Storage protected by role-based Security Rules. Payment authorization details are handled securely and never stored in plain text on your device.\n\n3. Your Rights\nYou may update your profile details and location preferences at any time in the Profile tab or contact support@driverent.in for account deletion requests.</string>
+</resources>

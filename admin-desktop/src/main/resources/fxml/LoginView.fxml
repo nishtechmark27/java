@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.driverent.admin.ui.LoginController"
+           styleClass="app-canvas">
+    <VBox alignment="CENTER" spacing="20" maxWidth="460">
+        <padding>
+            <Insets top="32" right="32" bottom="32" left="32"/>
+        </padding>
+
+        <HBox alignment="CENTER" spacing="8">
+            <Label text="Drive" styleClass="brand-title"/>
+            <Label text="Rent" styleClass="brand-title, brand-accent"/>
+            <Label text="ADMIN" styleClass="pill, pill-blue"/>
+        </HBox>
+
+        <VBox styleClass="card" spacing="16">
+            <padding>
+                <Insets top="28" right="28" bottom="28" left="28"/>
+            </padding>
+
+            <VBox spacing="4">
+                <Label text="Administrator Sign In" styleClass="page-title"/>
+                <Label text="Connect with your DriveRent admin account or configure Firebase." styleClass="muted-text" wrapText="true"/>
+            </VBox>
+
+            <Label fx:id="connectionStatusLabel" text="Firebase Status" styleClass="pill, pill-slate"/>
+
+            <VBox spacing="6">
+                <Label text="Admin Email" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="emailField" promptText="admin@driverent.app"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Password" style="-fx-font-weight: 600;"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password"/>
+            </VBox>
+
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: #DC2626; -fx-font-size: 12px;" wrapText="true" visible="false" managed="false"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button fx:id="signInButton" text="Sign In" styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#onSignIn"/>
+                <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24" visible="false" managed="false"/>
+            </HBox>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Hyperlink text="Forgot password?" onAction="#onForgotPassword"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Hyperlink text="Configure Firebase" onAction="#onToggleFirebaseConfig"/>
+            </HBox>
+
+            <Separator/>
+
+            <VBox fx:id="firebaseConfigBox" spacing="10" visible="false" managed="false"
+                  style="-fx-background-color: #F8FAFC; -fx-padding: 14; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10;">
+                <Label text="Firebase Project Connection" style="-fx-font-weight: 700;"/>
+                <TextField fx:id="projectIdField" promptText="Firebase Project ID (e.g. driverent-prod)"/>
+                <TextField fx:id="webApiKeyField" promptText="Firebase Web API Key"/>
+                <TextField fx:id="storageBucketField" promptText="Storage Bucket (optional)"/>
+                <CheckBox fx:id="emulatorCheckBox" text="Use Local Firebase Emulator Suite (127.0.0.1)"/>
+                <HBox spacing="8">
+                    <Button text="Save Config" styleClass="btn-soft-blue" onAction="#onSaveFirebaseConfig"/>
+                    <Button text="Close" styleClass="btn-secondary" onAction="#onToggleFirebaseConfig"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="6" style="-fx-background-color: #FFFBEB; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #FDE68A; -fx-border-radius: 10;">
+                <Label text="No Firebase project connected yet?" style="-fx-font-weight: 700; -fx-text-fill: #92400E; -fx-font-size: 12px;"/>
+                <Label text="You can explore the full Admin Console in clearly marked Demo Preview mode." style="-fx-text-fill: #B45309; -fx-font-size: 11px;" wrapText="true"/>
+                <Button text="Enter Demo Preview Mode" styleClass="btn-secondary" maxWidth="Infinity" onAction="#onDemoPreview"/>
+            </VBox>
+        </VBox>
+    </VBox>
+</StackPane>

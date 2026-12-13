@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.FleetController"
+      spacing="16">
+    <!-- Filter & Action Toolbar -->
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <TextField fx:id="searchField" promptText="Search make, model, plate, hub..." prefWidth="260"/>
+        <ComboBox fx:id="categoryFilter" promptText="All Categories" prefWidth="170"/>
+        <ComboBox fx:id="statusFilter" promptText="All Statuses" prefWidth="150"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="0 vehicles" styleClass="muted-text"/>
+        <Button text="+ Add Vehicle" styleClass="btn-primary" onAction="#onAddVehicle"/>
+    </HBox>
+
+    <!-- Fleet Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <TableView fx:id="fleetTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTitle" text="Vehicle" prefWidth="230"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="110"/>
+                <TableColumn fx:id="colSpecs" text="Specs" prefWidth="180"/>
+                <TableColumn fx:id="colRate" text="Rate / Day" prefWidth="100"/>
+                <TableColumn fx:id="colDeposit" text="Deposit" prefWidth="95"/>
+                <TableColumn fx:id="colLocation" text="Hub Location" prefWidth="170"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="115"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="210"/>
+            </columns>
+            <placeholder>
+                <Label text="No vehicles match your filters." styleClass="muted-text"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+</VBox>

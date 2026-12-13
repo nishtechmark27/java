@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.MaintenanceController"
+      spacing="18">
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Maintenance Records" styleClass="section-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ComboBox fx:id="statusFilter" prefWidth="160"/>
+        </HBox>
+        <TableView fx:id="maintenanceTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colVehicle" text="Vehicle" prefWidth="200"/>
+                <TableColumn fx:id="colService" text="Service Type" prefWidth="140"/>
+                <TableColumn fx:id="colVendor" text="Vendor" prefWidth="140"/>
+                <TableColumn fx:id="colCost" text="Cost" prefWidth="90"/>
+                <TableColumn fx:id="colDate" text="Scheduled" prefWidth="130"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="115"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="card" prefWidth="350" spacing="10">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label fx:id="formTitleLabel" text="Schedule Maintenance" styleClass="section-title"/>
+        <VBox spacing="4">
+            <Label text="Vehicle *" style="-fx-font-weight: 600;"/>
+            <ComboBox fx:id="vehicleBox" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Service Type *" style="-fx-font-weight: 600;"/>
+            <ComboBox fx:id="serviceTypeBox" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Vendor / Garage" style="-fx-font-weight: 600;"/>
+            <TextField fx:id="vendorField" promptText="KVG Auto Care, Sullia"/>
+        </VBox>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Cost (₹) *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="costField" promptText="4500"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Status" style="-fx-font-weight: 600;"/>
+                <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+        <VBox spacing="4">
+            <Label text="Description *" style="-fx-font-weight: 600;"/>
+            <TextArea fx:id="descArea" prefRowCount="3" promptText="Work details and inspection notes..."/>
+        </VBox>
+        <HBox spacing="8">
+            <Button text="Save Record" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onSave"/>
+            <Button text="New" styleClass="btn-secondary" onAction="#onReset"/>
+        </HBox>
+    </VBox>
+</HBox>

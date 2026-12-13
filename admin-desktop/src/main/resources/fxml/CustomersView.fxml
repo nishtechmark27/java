@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.CustomersController"
+      spacing="16">
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <TextField fx:id="searchField" promptText="Search customer name, email, license..." prefWidth="300"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="0 customers" styleClass="muted-text"/>
+    </HBox>
+
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <TableView fx:id="customersTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colName" text="Full Name" prefWidth="170"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                <TableColumn fx:id="colPhone" text="Phone" prefWidth="130"/>
+                <TableColumn fx:id="colLicense" text="Driver License" prefWidth="150"/>
+                <TableColumn fx:id="colVerified" text="License Status" prefWidth="120"/>
+                <TableColumn fx:id="colBookings" text="Bookings" prefWidth="85"/>
+                <TableColumn fx:id="colSpent" text="Total Spent" prefWidth="105"/>
+                <TableColumn fx:id="colStatus" text="Account" prefWidth="105"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="210"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

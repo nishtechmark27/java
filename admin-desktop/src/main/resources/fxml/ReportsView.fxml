@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.driverent.admin.ui.ReportsController"
+            fitToWidth="true" hbarPolicy="NEVER">
+    <VBox spacing="18">
+        <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+            <padding><Insets top="14" right="18" bottom="14" left="18"/></padding>
+            <VBox spacing="2">
+                <Label text="Operational &amp; Financial Reports" styleClass="section-title"/>
+                <Label text="Export CSV ledgers or inspect category performance." styleClass="muted-text"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Export Bookings CSV" styleClass="btn-soft-blue" onAction="#onExportBookings"/>
+            <Button text="Export Payments CSV" styleClass="btn-primary" onAction="#onExportPayments"/>
+        </HBox>
+
+        <GridPane hgap="16" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="0">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Booking Revenue by Category" styleClass="section-title"/>
+                <BarChart fx:id="categoryRevenueChart" prefHeight="280" legendVisible="false" animated="false">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Summary Metrics" styleClass="section-title"/>
+                <Label fx:id="summaryTextLabel" text="Loading..." wrapText="true" style="-fx-line-spacing: 6;"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+</ScrollPane>

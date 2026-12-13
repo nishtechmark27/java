@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.AuditLogsController"
+      spacing="16">
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <TextField fx:id="searchField" promptText="Search actor, action, summary..." prefWidth="300"/>
+        <ComboBox fx:id="entityFilter" prefWidth="170"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="0 logs" styleClass="muted-text"/>
+    </HBox>
+
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <TableView fx:id="auditTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colTime" text="Timestamp" prefWidth="150"/>
+                <TableColumn fx:id="colActor" text="Actor" prefWidth="180"/>
+                <TableColumn fx:id="colAction" text="Action" prefWidth="170"/>
+                <TableColumn fx:id="colEntity" text="Entity" prefWidth="130"/>
+                <TableColumn fx:id="colSummary" text="Summary" prefWidth="430"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.driverent.admin.ui.SettingsController"
+            fitToWidth="true" hbarPolicy="NEVER">
+    <VBox spacing="18">
+        <!-- Pricing & Booking Policy -->
+        <GridPane hgap="18" vgap="18">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="0">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Pricing &amp; Booking Policy" styleClass="section-title"/>
+                <Label text="Tax Rate (e.g. 0.10 = 10%)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="taxRateField"/>
+                <Label text="Weekly Discount % (7+ days)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="weeklyDiscountField"/>
+                <Label text="Free Cancellation Window (hours)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="freeCancelHoursField"/>
+                <Label text="Late Cancellation Fee %" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="lateCancelFeeField"/>
+                <CheckBox fx:id="autoConfirmCheck" text="Auto-confirm bookings without manual review"/>
+                <CheckBox fx:id="requireLicenseCheck" text="Require verified driver license before booking"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Company &amp; Regional Settings (India)" styleClass="section-title"/>
+                <Label text="Company Name" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="companyNameField"/>
+                <Label text="Support Email" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="supportEmailField"/>
+                <Label text="Support Phone (+91)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="supportPhoneField"/>
+                <HBox spacing="8">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Default City" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="defaultCityField" promptText="Sullia"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="District" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="defaultDistrictField" promptText="Dakshina Kannada"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="8">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="State" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="defaultStateField" promptText="Karnataka"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="PIN Code" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="defaultPinField" promptText="574239"/>
+                    </VBox>
+                </HBox>
+                <HBox spacing="8">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Currency" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="currencyField" promptText="INR"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Timezone" style="-fx-font-weight: 600;"/>
+                        <TextField fx:id="timezoneField" promptText="Asia/Kolkata"/>
+                    </VBox>
+                </HBox>
+                <Label text="Pickup Locations (comma-separated)" style="-fx-font-weight: 600;"/>
+                <TextArea fx:id="locationsArea" prefRowCount="2"/>
+                <Button text="Save System Settings" styleClass="btn-primary" onAction="#onSaveSystemSettings"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Firebase Connection & Admin Profile -->
+        <GridPane hgap="18" vgap="18">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="0">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Firebase Project Connection" styleClass="section-title"/>
+                <Label text="Project ID" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="fbProjectIdField"/>
+                <Label text="Web API Key" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="fbWebApiKeyField"/>
+                <Label text="Storage Bucket" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="fbBucketField"/>
+                <CheckBox fx:id="fbEmulatorCheck" text="Use Local Firebase Emulator Suite"/>
+                <Button text="Save Firebase Config" styleClass="btn-soft-blue" onAction="#onSaveFirebaseConfig"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">
+                <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                <Label text="Administrator Profile" styleClass="section-title"/>
+                <Label fx:id="profileInfoLabel" text="" wrapText="true"/>
+                <Button text="Send Password Reset Email" styleClass="btn-secondary" onAction="#onResetPassword"/>
+            </VBox>
+        </GridPane>
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.driverent.admin.ui.VehicleDialogController"
+            fitToWidth="true" prefWidth="760" prefHeight="680" styleClass="app-canvas">
+    <VBox spacing="16">
+        <padding><Insets top="20" right="24" bottom="24" left="24"/></padding>
+        <Label fx:id="headerLabel" text="Vehicle Details" styleClass="page-title"/>
+
+        <GridPane hgap="14" vgap="12" styleClass="card">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label text="Make *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="makeField" promptText="Tata"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label text="Model *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="modelField" promptText="Nexon.ev Empowered LR"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label text="Year *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="yearField" promptText="2025"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label text="Category *" style="-fx-font-weight: 600;"/>
+                <ComboBox fx:id="categoryBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                <Label text="Daily Rate (₹) *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="rateField" promptText="3200"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Label text="Security Deposit (₹) *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="depositField" promptText="6000"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                <Label text="Transmission" style="-fx-font-weight: 600;"/>
+                <ComboBox fx:id="transmissionBox" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                <Label text="Fuel Type" style="-fx-font-weight: 600;"/>
+                <ComboBox fx:id="fuelBox" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="4">
+                <Label text="Seats / Doors" style="-fx-font-weight: 600;"/>
+                <HBox spacing="8">
+                    <TextField fx:id="seatsField" promptText="Seats (5)" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="doorsField" promptText="Doors (4)" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Label text="Mileage (km)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="mileageField" promptText="8400"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="5">
+                <Label text="License Plate *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="plateField" promptText="KA-21-EV-9042"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                <Label text="Pickup Hub Location *" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="locationField" promptText="Sullia Town Hub (KVG Circle), Karnataka 574239"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="6">
+                <Label text="Status" style="-fx-font-weight: 600;"/>
+                <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                <Label text="Color" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="colorField" promptText="Pearl White"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7">
+                <Label text="Features (comma-separated)" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="featuresField" promptText="Autopilot, Apple CarPlay, Heated Seats, Backup Camera"/>
+            </VBox>
+
+            <VBox spacing="4" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="8">
+                <Label text="Description" style="-fx-font-weight: 600;"/>
+                <TextArea fx:id="descriptionArea" prefRowCount="3" promptText="Vehicle overview for customers..."/>
+            </VBox>
+        </GridPane>
+
+        <!-- Vehicle Imagery & Firebase Storage Upload -->
+        <VBox styleClass="card" spacing="10">
+            <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Vehicle Images (Firebase Storage)" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="uploadSpinner" prefWidth="20" prefHeight="20" visible="false" managed="false"/>
+                <Button text="Upload Image File..." styleClass="btn-soft-blue" onAction="#onUploadImage"/>
+            </HBox>
+            <HBox spacing="8">
+                <TextField fx:id="imageUrlInput" promptText="Or paste HTTPS image URL..." HBox.hgrow="ALWAYS"/>
+                <Button text="Add URL" styleClass="btn-secondary" onAction="#onAddImageUrl"/>
+            </HBox>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <ListView fx:id="imagesListView" prefHeight="100" HBox.hgrow="ALWAYS"/>
+                <ImageView fx:id="previewImageView" fitWidth="150" fitHeight="100" preserveRatio="true"/>
+            </HBox>
+            <Button text="Remove Selected Image" styleClass="btn-danger" onAction="#onRemoveImage"/>
+        </VBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: #DC2626;" HBox.hgrow="ALWAYS" wrapText="true"/>
+            <Button text="Cancel" styleClass="btn-secondary" onAction="#onCancel"/>
+            <Button fx:id="saveButton" text="Save Vehicle" styleClass="btn-primary" onAction="#onSave"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

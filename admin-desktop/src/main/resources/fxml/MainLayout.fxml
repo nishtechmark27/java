@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.driverent.admin.ui.MainLayoutController"
+           styleClass="app-canvas">
+    <BorderPane>
+        <!-- Left Sidebar -->
+        <left>
+            <VBox prefWidth="248" styleClass="sidebar" spacing="4">
+                <padding>
+                    <Insets top="20" right="14" bottom="18" left="14"/>
+                </padding>
+
+                <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-padding: 4 10 14 10;">
+                    <Label text="Drive" styleClass="brand-title"/>
+                    <Label text="Rent" styleClass="brand-title, brand-accent"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="ADMIN" styleClass="pill, pill-blue"/>
+                </HBox>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                    <VBox spacing="3">
+                        <Label text="OVERVIEW" styleClass="nav-section-label"/>
+                        <Button fx:id="navDashboard" text="Dashboard" maxWidth="Infinity" styleClass="nav-button" onAction="#openDashboard"/>
+                        <Button fx:id="navReports" text="Reports &amp; Exports" maxWidth="Infinity" styleClass="nav-button" onAction="#openReports"/>
+
+                        <Label text="FLEET &amp; OPERATIONS" styleClass="nav-section-label"/>
+                        <Button fx:id="navFleet" text="Fleet Vehicles" maxWidth="Infinity" styleClass="nav-button" onAction="#openFleet"/>
+                        <Button fx:id="navCategories" text="Categories" maxWidth="Infinity" styleClass="nav-button" onAction="#openCategories"/>
+                        <Button fx:id="navBookings" text="Bookings" maxWidth="Infinity" styleClass="nav-button" onAction="#openBookings"/>
+                        <Button fx:id="navMaintenance" text="Maintenance" maxWidth="Infinity" styleClass="nav-button" onAction="#openMaintenance"/>
+
+                        <Label text="CUSTOMERS &amp; FINANCE" styleClass="nav-section-label"/>
+                        <Button fx:id="navCustomers" text="Customers" maxWidth="Infinity" styleClass="nav-button" onAction="#openCustomers"/>
+                        <Button fx:id="navPayments" text="Payments &amp; Refunds" maxWidth="Infinity" styleClass="nav-button" onAction="#openPayments"/>
+                        <Button fx:id="navNotifications" text="Notifications" maxWidth="Infinity" styleClass="nav-button" onAction="#openNotifications"/>
+
+                        <Label text="GOVERNANCE" styleClass="nav-section-label"/>
+                        <Button fx:id="navAuditLogs" text="Audit Logs" maxWidth="Infinity" styleClass="nav-button" onAction="#openAuditLogs"/>
+                        <Button fx:id="navSettings" text="Settings &amp; Profile" maxWidth="Infinity" styleClass="nav-button" onAction="#openSettings"/>
+                    </VBox>
+                </ScrollPane>
+
+                <Separator/>
+                <VBox spacing="8" style="-fx-padding: 10 8 4 8;">
+                    <Label fx:id="adminNameLabel" text="Admin Name" style="-fx-font-weight: 700; -fx-font-size: 13px;"/>
+                    <Label fx:id="adminRoleLabel" text="super_admin" styleClass="muted-text"/>
+                    <Button text="Sign Out" styleClass="btn-secondary" maxWidth="Infinity" onAction="#onSignOut"/>
+                </VBox>
+            </VBox>
+        </left>
+
+        <!-- Main Area -->
+        <center>
+            <BorderPane>
+                <top>
+                    <HBox styleClass="topbar" alignment="CENTER_LEFT" spacing="14">
+                        <padding>
+                            <Insets top="14" right="24" bottom="14" left="24"/>
+                        </padding>
+                        <Label fx:id="pageTitleLabel" text="Dashboard" styleClass="page-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="modeBadgeLabel" text="DEMO PREVIEW" styleClass="banner-demo"/>
+                        <Button text="Refresh" styleClass="btn-secondary" onAction="#onRefreshCurrent"/>
+                    </HBox>
+                </top>
+                <center>
+                    <StackPane fx:id="contentContainer">
+                        <padding>
+                            <Insets top="22" right="24" bottom="22" left="24"/>
+                        </padding>
+                    </StackPane>
+                </center>
+            </BorderPane>
+        </center>
+    </BorderPane>
+
+    <!-- Floating Toast -->
+    <Label fx:id="toastLabel" text="" styleClass="toast-bar" visible="false" managed="false"
+           StackPane.alignment="BOTTOM_RIGHT">
+        <StackPane.margin>
+            <Insets bottom="24" right="28"/>
+        </StackPane.margin>
+    </Label>
+</StackPane>

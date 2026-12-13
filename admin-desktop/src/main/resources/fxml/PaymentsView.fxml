@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.PaymentsController"
+      spacing="16">
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <TextField fx:id="searchField" promptText="Search booking code, customer, TXN ref..." prefWidth="280"/>
+        <ComboBox fx:id="statusFilter" prefWidth="170"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="summaryLabel" text="" styleClass="muted-text"/>
+    </HBox>
+
+    <VBox styleClass="card" VBox.vgrow="ALWAYS">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+        <TableView fx:id="paymentsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCode" text="Booking" prefWidth="130"/>
+                <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                <TableColumn fx:id="colAmount" text="Amount" prefWidth="95"/>
+                <TableColumn fx:id="colDeposit" text="Deposit" prefWidth="95"/>
+                <TableColumn fx:id="colRefunded" text="Refunded" prefWidth="95"/>
+                <TableColumn fx:id="colStatus" text="Payment Status" prefWidth="130"/>
+                <TableColumn fx:id="colDepositStatus" text="Deposit Status" prefWidth="120"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="290"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

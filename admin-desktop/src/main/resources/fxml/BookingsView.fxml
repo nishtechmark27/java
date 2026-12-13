@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.BookingsController"
+      spacing="16">
+    <HBox styleClass="card" spacing="12" alignment="CENTER_LEFT">
+        <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+        <TextField fx:id="searchField" promptText="Search booking code, customer, vehicle..." prefWidth="280"/>
+        <ComboBox fx:id="statusFilter" prefWidth="170"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="countLabel" text="0 bookings" styleClass="muted-text"/>
+    </HBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS">
+            <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+            <TableView fx:id="bookingsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCode" text="Code" prefWidth="130"/>
+                    <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                    <TableColumn fx:id="colVehicle" text="Vehicle" prefWidth="190"/>
+                    <TableColumn fx:id="colPeriod" text="Rental Period" prefWidth="170"/>
+                    <TableColumn fx:id="colTotal" text="Total" prefWidth="95"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="105"/>
+                    <TableColumn fx:id="colPayStatus" text="Payment" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Booking Inspector & Actions Drawer -->
+        <VBox styleClass="card" prefWidth="340" spacing="10">
+            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+            <Label text="Booking Review" styleClass="section-title"/>
+            <Separator/>
+            <Label fx:id="detailTitleLabel" text="Select a booking to inspect" style="-fx-font-weight: 700;" wrapText="true"/>
+            <Label fx:id="detailCustomerLabel" text="" styleClass="muted-text" wrapText="true"/>
+            <Label fx:id="detailLocationLabel" text="" styleClass="muted-text" wrapText="true"/>
+            <Label fx:id="detailPriceLabel" text="" style="-fx-font-size: 12px;" wrapText="true"/>
+            <Label fx:id="detailNotesLabel" text="" styleClass="muted-text" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox fx:id="actionsBox" spacing="8" visible="false" managed="false">
+                <Button fx:id="btnApprove" text="Approve Booking" styleClass="btn-success" maxWidth="Infinity" onAction="#onApprove"/>
+                <Button fx:id="btnStart" text="Mark Active (Handover)" styleClass="btn-primary" maxWidth="Infinity" onAction="#onStartRental"/>
+                <Button fx:id="btnComplete" text="Mark Completed (Returned)" styleClass="btn-success" maxWidth="Infinity" onAction="#onCompleteRental"/>
+                <Button fx:id="btnReject" text="Reject with Reason..." styleClass="btn-danger" maxWidth="Infinity" onAction="#onReject"/>
+                <Button fx:id="btnCancel" text="Cancel Booking..." styleClass="btn-secondary" maxWidth="Infinity" onAction="#onCancelBooking"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

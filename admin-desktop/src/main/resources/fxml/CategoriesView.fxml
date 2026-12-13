@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.driverent.admin.ui.CategoriesController"
+      spacing="18">
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+        <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+        <Label text="Vehicle Categories" styleClass="section-title"/>
+        <TableView fx:id="categoriesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colOrder" text="Order" prefWidth="65"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="150"/>
+                <TableColumn fx:id="colMultiplier" text="Deposit Mult." prefWidth="105"/>
+                <TableColumn fx:id="colActive" text="Active" prefWidth="95"/>
+                <TableColumn fx:id="colDesc" text="Description" prefWidth="250"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <VBox styleClass="card" prefWidth="340" spacing="12">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label fx:id="formTitleLabel" text="Add / Edit Category" styleClass="section-title"/>
+        <VBox spacing="4">
+            <Label text="Category Name *" style="-fx-font-weight: 600;"/>
+            <TextField fx:id="nameField" promptText="e.g. Electric"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Description" style="-fx-font-weight: 600;"/>
+            <TextArea fx:id="descArea" prefRowCount="2" promptText="Short category summary"/>
+        </VBox>
+        <HBox spacing="10">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Sort Order" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="orderField" promptText="1"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Deposit Multiplier" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="multiplierField" promptText="1.0"/>
+            </VBox>
+        </HBox>
+        <CheckBox fx:id="activeCheck" text="Visible to customers" selected="true"/>
+        <HBox spacing="8">
+            <Button text="Save Category" styleClass="btn-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#onSave"/>
+            <Button text="New" styleClass="btn-secondary" onAction="#onReset"/>
+        </HBox>
+    </VBox>
+</HBox>
