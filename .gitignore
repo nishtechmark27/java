@@ -10,22 +10,26 @@ Thumbs.db
 build/
 **/build/
 **/bin/
+dist/
+WEEBSITE/downloads/
 local.properties
 
-# Node / Firebase Functions / Expo
-firebase/functions/node_modules/
+# Node / Expo / Next.js / Express Backend
+backend/node_modules/
 mobile-expo/node_modules/
 mobile-expo/.expo/
-firebase/.firebase/
-firebase-debug.log
-firebase-debug.*.log
+WEEBSITE/node_modules/
+WEEBSITE/.next/
+WEEBSITE/.env.local
+WEEBSITE/public/downloads/
 
-# Firebase Credentials & Project Bindings (NEVER commit secrets)
-firebase/.firebaserc
-**/google-services.json
-**/*firebase-adminsdk*.json
+# Credentials & Project Bindings (NEVER commit secrets)
 **/*service-account*.json
-**/firebase-admin-key.json
 **/driverent-desktop-config.json
+**/desktop-supabase-config.json
 .env
+**/.env
 .env.*
+**/.env.*
+!.env.example
+!**/.env.example

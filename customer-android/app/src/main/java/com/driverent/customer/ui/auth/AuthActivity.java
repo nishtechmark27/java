@@ -48,10 +48,8 @@ public class AuthActivity extends AppCompatActivity {
         btnDemo = findViewById(R.id.btnDemoPreview);
         TabLayout tabs = findViewById(R.id.authTabs);
 
-        if (!repo.isLiveFirebase()) {
-            tvDemoBanner.setVisibility(View.VISIBLE);
-            btnDemo.setVisibility(View.VISIBLE);
-        }
+        tvDemoBanner.setVisibility(View.VISIBLE);
+        btnDemo.setVisibility(View.VISIBLE);
 
         tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
@@ -69,7 +67,10 @@ public class AuthActivity extends AppCompatActivity {
 
         btnSubmit.setOnClickListener(v -> submitAuth());
         btnForgot.setOnClickListener(v -> handleForgotPassword());
-        btnDemo.setOnClickListener(v -> openMain());
+        btnDemo.setOnClickListener(v -> {
+            repo.setDemoPreview(true);
+            openMain();
+        });
     }
 
     private void submitAuth() {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import {
@@ -9,6 +9,7 @@ import {
   INITIAL_SLOTS,
   INITIAL_VEHICLES,
 } from './src/data/demoData';
+import { fetchSupabaseFleet } from './src/services/supabase';
 import { AppNotification, BookedSlot, Booking, BookingQuote, UserProfile, Vehicle } from './src/types/models';
 import { hasDateConflict } from './src/utils/format';
 import ExploreTab from './src/screens/ExploreTab';
@@ -20,8 +21,19 @@ type TabKey = 'explore' | 'bookings' | 'alerts' | 'profile';
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>('explore');
-  const [vehicles] = useState<Vehicle[]>(INITIAL_VEHICLES);
-  const [categories] = useState(INITIAL_CATEGORIES);
+  const [vehicles, setVehicles] = useState<Vehicle[]>(INITIAL_VEHICLES);
+  const [categories, setCategories] = useState(INITIAL_CATEGORIES);
+  const [supabaseLive, setSupabaseLive] = useState(false);
+
+  useEffect(() => {
+    fetchSupabaseFleet().then((data) => {
+      if (data && data.vehicles.length > 0) {
+        setVehicles(data.vehicles);
+        if (data.categories.length > 0) setCategories(data.categories);
+        setSupabaseLive(true);
+      }
+    });
+  }, []);
   const [bookedSlots, setBookedSlots] = useState<Record<string, BookedSlot[]>>(INITIAL_SLOTS);
   const [bookings, setBookings] = useState<Booking[]>(INITIAL_BOOKINGS);
   const [notifications, setNotifications] = useState<AppNotification[]>(INITIAL_NOTIFICATIONS);
@@ -109,7 +121,7 @@ export default function App() {
       <StatusBar style="dark" />
       <View style={styles.banner}>
         <Text style={styles.bannerText}>
-          DEMO PREVIEW (Expo Go) • {profile.city}, {profile.state} • INR (₹) • IST
+          {supabaseLive ? 'SUPABASE LIVE (Expo Go)' : 'DEMO PREVIEW (Expo Go)'} • {profile.city}, {profile.state} • INR (₹) • IST
         </Text>
       </View>
 

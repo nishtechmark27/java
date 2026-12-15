@@ -4,12 +4,12 @@ import com.driverent.admin.service.DriveRentService;
 
 public class AppContext {
     private static AppContext instance;
-    private final FirebaseConfig firebaseConfig;
+    private final SupabaseConfig supabaseConfig;
     private final DriveRentService service;
 
     private AppContext() {
-        this.firebaseConfig = FirebaseConfig.load();
-        this.service = new DriveRentService(this.firebaseConfig);
+        this.supabaseConfig = SupabaseConfig.load();
+        this.service = new DriveRentService(this.supabaseConfig);
     }
 
     public static synchronized AppContext get() {
@@ -19,6 +19,6 @@ public class AppContext {
         return instance;
     }
 
-    public FirebaseConfig getFirebaseConfig() { return firebaseConfig; }
+    public SupabaseConfig getSupabaseConfig() { return supabaseConfig; }
     public DriveRentService getService() { return service; }
 }

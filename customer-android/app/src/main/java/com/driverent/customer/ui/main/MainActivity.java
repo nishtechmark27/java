@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         TextView demoBanner = findViewById(R.id.tvMainDemoBanner);
-        if (!DriveRentRepository.get().isLiveFirebase()) {
+        if (!DriveRentRepository.get().isLiveSupabase()) {
             demoBanner.setVisibility(View.VISIBLE);
         }
 

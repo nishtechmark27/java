@@ -95,11 +95,11 @@
             </VBox>
         </GridPane>
 
-        <!-- Vehicle Imagery & Firebase Storage Upload -->
+        <!-- Vehicle Imagery & Supabase Storage Upload -->
         <VBox styleClass="card" spacing="10">
             <padding><Insets top="16" right="18" bottom="16" left="18"/></padding>
             <HBox alignment="CENTER_LEFT" spacing="10">
-                <Label text="Vehicle Images (Firebase Storage)" styleClass="section-title"/>
+                <Label text="Vehicle Images (Supabase Storage)" styleClass="section-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <ProgressIndicator fx:id="uploadSpinner" prefWidth="20" prefHeight="20" visible="false" managed="false"/>
                 <Button text="Upload Image File..." styleClass="btn-soft-blue" onAction="#onUploadImage"/>

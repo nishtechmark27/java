@@ -5,7 +5,7 @@ import com.driverent.customer.model.*;
 import java.util.*;
 
 /**
- * Clearly marked Demo Preview dataset used ONLY when `google-services.json` is not yet configured.
+ * Clearly marked Demo Preview dataset used ONLY when Supabase session/network is unavailable.
  * Localized to Sullia, Dakshina Kannada, Karnataka, India (INR ₹, +91, Asia/Kolkata).
  */
 public class DemoCustomerData {

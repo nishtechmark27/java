@@ -1,7 +1,7 @@
 package com.driverent.admin.ui;
 
 import com.driverent.admin.config.AppContext;
-import com.driverent.admin.config.FirebaseConfig;
+import com.driverent.admin.config.SupabaseConfig;
 import com.driverent.admin.model.AdminUser;
 import com.driverent.admin.model.SystemSettings;
 import com.driverent.admin.service.DriveRentService;
@@ -17,20 +17,18 @@ public class SettingsController {
     @FXML private TextField companyNameField, supportEmailField, supportPhoneField;
     @FXML private TextField defaultCityField, defaultDistrictField, defaultStateField, defaultPinField, currencyField, timezoneField;
     @FXML private TextArea locationsArea;
-    @FXML private TextField fbProjectIdField, fbWebApiKeyField, fbBucketField;
-    @FXML private CheckBox fbEmulatorCheck;
+    @FXML private TextField sbUrlField, sbKeyField, sbBucketField;
     @FXML private Label profileInfoLabel;
 
     private final DriveRentService service = AppContext.get().getService();
-    private final FirebaseConfig fbConfig = AppContext.get().getFirebaseConfig();
+    private final SupabaseConfig sbConfig = AppContext.get().getSupabaseConfig();
     private SystemSettings currentSettings = new SystemSettings();
 
     @FXML
     public void initialize() {
-        fbProjectIdField.setText(fbConfig.getProjectId());
-        fbWebApiKeyField.setText(fbConfig.getWebApiKey());
-        fbBucketField.setText(fbConfig.getStorageBucket());
-        fbEmulatorCheck.setSelected(fbConfig.isUseEmulator());
+        sbUrlField.setText(sbConfig.getSupabaseUrl());
+        sbKeyField.setText(sbConfig.getPublishableKey());
+        sbBucketField.setText(sbConfig.getVehicleBucket());
 
         AdminUser admin = service.getCurrentAdmin();
         if (admin != null) {
@@ -91,15 +89,14 @@ public class SettingsController {
     }
 
     @FXML
-    private void onSaveFirebaseConfig() {
-        fbConfig.setProjectId(fbProjectIdField.getText());
-        fbConfig.setWebApiKey(fbWebApiKeyField.getText());
-        fbConfig.setStorageBucket(fbBucketField.getText());
-        fbConfig.setUseEmulator(fbEmulatorCheck.isSelected());
+    private void onSaveSupabaseConfig() {
+        sbConfig.setSupabaseUrl(sbUrlField.getText());
+        sbConfig.setPublishableKey(sbKeyField.getText());
+        sbConfig.setVehicleBucket(sbBucketField.getText());
         try {
-            fbConfig.save();
-            UiHelper.showInfo("Firebase Config Saved",
-                    "Saved to " + FirebaseConfig.getDefaultConfigPath() + ".\nSign out and sign back in to connect.");
+            sbConfig.save();
+            UiHelper.showInfo("Supabase Config Saved",
+                    "Saved to " + SupabaseConfig.getDefaultConfigPath() + ".\nSign out and sign back in to connect.");
         } catch (Exception e) {
             UiHelper.showError("Save Failed", e);
         }
@@ -109,7 +106,7 @@ public class SettingsController {
     private void onResetPassword() {
         AdminUser admin = service.getCurrentAdmin();
         if (admin == null || admin.isDemoMode()) {
-            UiHelper.showInfo("Demo Mode", "Password reset requires a live Firebase Auth session.");
+            UiHelper.showInfo("Demo Mode", "Password reset requires a live Supabase Auth session.");
             return;
         }
         service.sendPasswordReset(admin.getEmail()).thenRun(() -> Platform.runLater(() ->

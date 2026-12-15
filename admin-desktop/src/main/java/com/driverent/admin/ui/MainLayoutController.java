@@ -51,13 +51,10 @@ public class MainLayoutController {
         }
 
         if (service.isDemoMode()) {
-            modeBadgeLabel.setText("DEMO PREVIEW — Connect Firebase in Settings");
+            modeBadgeLabel.setText("DEMO PREVIEW — Sullia, KA • INR (₹)");
             modeBadgeLabel.getStyleClass().setAll("banner-demo");
-        } else if (service.getConfig().isUseEmulator()) {
-            modeBadgeLabel.setText("FIREBASE EMULATOR: " + service.getConfig().getProjectId());
-            modeBadgeLabel.getStyleClass().setAll("banner-live");
         } else {
-            modeBadgeLabel.setText("FIREBASE LIVE: " + service.getConfig().getProjectId());
+            modeBadgeLabel.setText("SUPABASE LIVE: " + service.getConfig().getSupabaseUrl());
             modeBadgeLabel.getStyleClass().setAll("banner-live");
         }
 

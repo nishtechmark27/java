@@ -24,14 +24,14 @@
 
             <VBox spacing="4">
                 <Label text="Administrator Sign In" styleClass="page-title"/>
-                <Label text="Connect with your DriveRent admin account or configure Firebase." styleClass="muted-text" wrapText="true"/>
+                <Label text="Sign in with your Supabase DriveRent admin account or explore in Demo Preview." styleClass="muted-text" wrapText="true"/>
             </VBox>
 
-            <Label fx:id="connectionStatusLabel" text="Firebase Status" styleClass="pill, pill-slate"/>
+            <Label fx:id="connectionStatusLabel" text="Supabase Status" styleClass="pill, pill-green"/>
 
             <VBox spacing="6">
                 <Label text="Admin Email" style="-fx-font-weight: 600;"/>
-                <TextField fx:id="emailField" promptText="admin@driverent.app"/>
+                <TextField fx:id="emailField" promptText="admin@driverent.in"/>
             </VBox>
 
             <VBox spacing="6">
@@ -49,27 +49,26 @@
             <HBox spacing="12" alignment="CENTER_LEFT">
                 <Hyperlink text="Forgot password?" onAction="#onForgotPassword"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Hyperlink text="Configure Firebase" onAction="#onToggleFirebaseConfig"/>
+                <Hyperlink text="Configure Supabase" onAction="#onToggleSupabaseConfig"/>
             </HBox>
 
             <Separator/>
 
-            <VBox fx:id="firebaseConfigBox" spacing="10" visible="false" managed="false"
+            <VBox fx:id="supabaseConfigBox" spacing="10" visible="false" managed="false"
                   style="-fx-background-color: #F8FAFC; -fx-padding: 14; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10;">
-                <Label text="Firebase Project Connection" style="-fx-font-weight: 700;"/>
-                <TextField fx:id="projectIdField" promptText="Firebase Project ID (e.g. driverent-prod)"/>
-                <TextField fx:id="webApiKeyField" promptText="Firebase Web API Key"/>
-                <TextField fx:id="storageBucketField" promptText="Storage Bucket (optional)"/>
-                <CheckBox fx:id="emulatorCheckBox" text="Use Local Firebase Emulator Suite (127.0.0.1)"/>
+                <Label text="Supabase Project Connection" style="-fx-font-weight: 700;"/>
+                <TextField fx:id="supabaseUrlField" promptText="https://your-project.supabase.co"/>
+                <TextField fx:id="publishableKeyField" promptText="Supabase Publishable Key"/>
+                <TextField fx:id="bucketField" promptText="Storage Bucket (vehicle-images)"/>
                 <HBox spacing="8">
-                    <Button text="Save Config" styleClass="btn-soft-blue" onAction="#onSaveFirebaseConfig"/>
-                    <Button text="Close" styleClass="btn-secondary" onAction="#onToggleFirebaseConfig"/>
+                    <Button text="Save Config" styleClass="btn-soft-blue" onAction="#onSaveSupabaseConfig"/>
+                    <Button text="Close" styleClass="btn-secondary" onAction="#onToggleSupabaseConfig"/>
                 </HBox>
             </VBox>
 
             <VBox spacing="6" style="-fx-background-color: #FFFBEB; -fx-padding: 12; -fx-background-radius: 10; -fx-border-color: #FDE68A; -fx-border-radius: 10;">
-                <Label text="No Firebase project connected yet?" style="-fx-font-weight: 700; -fx-text-fill: #92400E; -fx-font-size: 12px;"/>
-                <Label text="You can explore the full Admin Console in clearly marked Demo Preview mode." style="-fx-text-fill: #B45309; -fx-font-size: 11px;" wrapText="true"/>
+                <Label text="Want to preview offline without signing in?" style="-fx-font-weight: 700; -fx-text-fill: #92400E; -fx-font-size: 12px;"/>
+                <Label text="Explore the Sullia / Karnataka Admin Console in Demo Preview mode." style="-fx-text-fill: #B45309; -fx-font-size: 11px;" wrapText="true"/>
                 <Button text="Enter Demo Preview Mode" styleClass="btn-secondary" maxWidth="Infinity" onAction="#onDemoPreview"/>
             </VBox>
         </VBox>

@@ -31,13 +31,5 @@
         <activity android:name=".ui.booking.BookingDetailActivity" android:exported="false" />
         <activity android:name=".ui.support.SupportActivity" android:exported="false" />
         <activity android:name=".ui.support.LegalActivity" android:exported="false" />
-
-        <service
-            android:name=".service.DriveRentMessagingService"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
-            </intent-filter>
-        </service>
     </application>
 </manifest>

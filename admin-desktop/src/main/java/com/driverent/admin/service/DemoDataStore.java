@@ -7,7 +7,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 /**
- * Clearly marked Demo Preview in-memory store used ONLY when Firebase credentials are not yet configured.
+ * Clearly marked Demo Preview in-memory store used ONLY when Supabase is unavailable or demo mode is enabled.
  * Localized to Sullia, Dakshina Kannada, Karnataka, India (INR, +91, Asia/Kolkata).
  */
 public class DemoDataStore {

@@ -2,7 +2,7 @@ package com.driverent.admin.ui;
 
 import com.driverent.admin.DriveRentAdminApp;
 import com.driverent.admin.config.AppContext;
-import com.driverent.admin.config.FirebaseConfig;
+import com.driverent.admin.config.SupabaseConfig;
 import com.driverent.admin.service.DriveRentService;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -16,33 +16,28 @@ public class LoginController {
     @FXML private Label connectionStatusLabel;
     @FXML private Button signInButton;
     @FXML private ProgressIndicator loadingIndicator;
-    @FXML private VBox firebaseConfigBox;
-    @FXML private TextField projectIdField;
-    @FXML private TextField webApiKeyField;
-    @FXML private TextField storageBucketField;
-    @FXML private CheckBox emulatorCheckBox;
+    @FXML private VBox supabaseConfigBox;
+    @FXML private TextField supabaseUrlField;
+    @FXML private TextField publishableKeyField;
+    @FXML private TextField bucketField;
 
     private final DriveRentService service = AppContext.get().getService();
-    private final FirebaseConfig config = AppContext.get().getFirebaseConfig();
+    private final SupabaseConfig config = AppContext.get().getSupabaseConfig();
 
     @FXML
     public void initialize() {
-        projectIdField.setText(config.getProjectId());
-        webApiKeyField.setText(config.getWebApiKey());
-        storageBucketField.setText(config.getStorageBucket());
-        emulatorCheckBox.setSelected(config.isUseEmulator());
+        supabaseUrlField.setText(config.getSupabaseUrl());
+        publishableKeyField.setText(config.getPublishableKey());
+        bucketField.setText(config.getVehicleBucket());
         updateConnectionBadge();
     }
 
     private void updateConnectionBadge() {
-        if (config.isUseEmulator() && config.isConfigured()) {
-            connectionStatusLabel.setText("Emulator Mode: " + config.getProjectId());
-            connectionStatusLabel.getStyleClass().setAll("pill", "pill-blue");
-        } else if (config.isConfigured()) {
-            connectionStatusLabel.setText("Firebase Connected: " + config.getProjectId());
+        if (config.isConfigured()) {
+            connectionStatusLabel.setText("Supabase Ready: " + config.getSupabaseUrl());
             connectionStatusLabel.getStyleClass().setAll("pill", "pill-green");
         } else {
-            connectionStatusLabel.setText("Firebase Not Configured — Configure or Use Demo Preview");
+            connectionStatusLabel.setText("Supabase Not Configured — Configure or Use Demo Preview");
             connectionStatusLabel.getStyleClass().setAll("pill", "pill-amber");
         }
     }
@@ -57,7 +52,7 @@ public class LoginController {
             return;
         }
         if (!config.isConfigured()) {
-            showError("Firebase is not configured yet. Click 'Configure Firebase' or use Demo Preview mode.");
+            showError("Supabase URL and Publishable Key are not configured yet.");
             return;
         }
 
@@ -89,15 +84,11 @@ public class LoginController {
             showError("Enter your admin email above first, then click Forgot password.");
             return;
         }
-        if (!config.isConfigured()) {
-            showError("Configure Firebase Project ID and Web API Key before requesting password reset.");
-            return;
-        }
         setLoading(true);
         service.sendPasswordReset(email)
                 .thenRun(() -> Platform.runLater(() -> {
                     setLoading(false);
-                    UiHelper.showInfo("Password Reset Sent", "Check " + email + " for the Firebase reset link.");
+                    UiHelper.showInfo("Password Reset Sent", "Check " + email + " for the Supabase reset link.");
                 }))
                 .exceptionally(ex -> {
                     Platform.runLater(() -> {
@@ -109,22 +100,21 @@ public class LoginController {
     }
 
     @FXML
-    private void onToggleFirebaseConfig() {
-        boolean next = !firebaseConfigBox.isVisible();
-        firebaseConfigBox.setVisible(next);
-        firebaseConfigBox.setManaged(next);
+    private void onToggleSupabaseConfig() {
+        boolean next = !supabaseConfigBox.isVisible();
+        supabaseConfigBox.setVisible(next);
+        supabaseConfigBox.setManaged(next);
     }
 
     @FXML
-    private void onSaveFirebaseConfig() {
-        config.setProjectId(projectIdField.getText());
-        config.setWebApiKey(webApiKeyField.getText());
-        config.setStorageBucket(storageBucketField.getText());
-        config.setUseEmulator(emulatorCheckBox.isSelected());
+    private void onSaveSupabaseConfig() {
+        config.setSupabaseUrl(supabaseUrlField.getText());
+        config.setPublishableKey(publishableKeyField.getText());
+        config.setVehicleBucket(bucketField.getText());
         try {
             config.save();
             updateConnectionBadge();
-            onToggleFirebaseConfig();
+            onToggleSupabaseConfig();
             hideError();
         } catch (Exception e) {
             showError("Failed to save config: " + e.getMessage());

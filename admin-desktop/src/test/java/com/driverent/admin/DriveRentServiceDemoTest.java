@@ -1,6 +1,6 @@
 package com.driverent.admin;
 
-import com.driverent.admin.config.FirebaseConfig;
+import com.driverent.admin.config.SupabaseConfig;
 import com.driverent.admin.model.Booking;
 import com.driverent.admin.model.PaymentRecord;
 import com.driverent.admin.model.Vehicle;
@@ -16,7 +16,7 @@ class DriveRentServiceDemoTest {
 
     @Test
     void demoWorkflowSupportsCrudBookingTransitionsAndRefundGuards() {
-        DriveRentService service = new DriveRentService(new FirebaseConfig());
+        DriveRentService service = new DriveRentService(new SupabaseConfig());
         service.enterDemoPreview();
         assertTrue(service.isDemoMode());
 

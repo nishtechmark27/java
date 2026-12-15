@@ -22,7 +22,7 @@
 
     <VBox styleClass="card" prefWidth="350" spacing="12">
         <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
-        <Label text="Send Notification (FCM + In-App)" styleClass="section-title"/>
+        <Label text="Send Notification (In-App)" styleClass="section-title"/>
         <VBox spacing="4">
             <Label text="Target User UID (or ALL for broadcast)" style="-fx-font-weight: 600;"/>
             <TextField fx:id="userIdField" text="ALL" promptText="ALL or customer UID"/>

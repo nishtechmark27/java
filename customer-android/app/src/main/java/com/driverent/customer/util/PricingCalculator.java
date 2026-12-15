@@ -7,9 +7,9 @@ import com.driverent.customer.model.BookingQuote;
 import java.util.List;
 
 /**
- * Pure domain math mirroring Cloud Functions (`firebase/functions/src/pricing.js`)
+ * Pure domain math mirroring Supabase pricing logic (`supabase/tests/pricing.js` & SQL RPC `calculate_booking_quote`)
  * for instant UI quote previews, overlap checking, and cancellation policy estimation.
- * Authoritative booking creation & pricing remain server-side in Cloud Functions.
+ * Authoritative booking creation & pricing remain server-side in Supabase Postgres RPCs.
  */
 public final class PricingCalculator {
     public static final long MS_PER_HOUR = 60L * 60L * 1000L;

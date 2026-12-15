@@ -74,7 +74,7 @@
             </VBox>
         </GridPane>
 
-        <!-- Firebase Connection & Admin Profile -->
+        <!-- Supabase Connection & Admin Profile -->
         <GridPane hgap="18" vgap="18">
             <columnConstraints>
                 <ColumnConstraints percentWidth="50"/>
@@ -83,15 +83,14 @@
 
             <VBox styleClass="card" spacing="10" GridPane.columnIndex="0">
                 <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
-                <Label text="Firebase Project Connection" styleClass="section-title"/>
-                <Label text="Project ID" style="-fx-font-weight: 600;"/>
-                <TextField fx:id="fbProjectIdField"/>
-                <Label text="Web API Key" style="-fx-font-weight: 600;"/>
-                <TextField fx:id="fbWebApiKeyField"/>
-                <Label text="Storage Bucket" style="-fx-font-weight: 600;"/>
-                <TextField fx:id="fbBucketField"/>
-                <CheckBox fx:id="fbEmulatorCheck" text="Use Local Firebase Emulator Suite"/>
-                <Button text="Save Firebase Config" styleClass="btn-soft-blue" onAction="#onSaveFirebaseConfig"/>
+                <Label text="Supabase Project Connection" styleClass="section-title"/>
+                <Label text="Supabase Project URL" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="sbUrlField"/>
+                <Label text="Supabase Publishable Key" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="sbKeyField"/>
+                <Label text="Vehicle Storage Bucket" style="-fx-font-weight: 600;"/>
+                <TextField fx:id="sbBucketField"/>
+                <Button text="Save Supabase Config" styleClass="btn-soft-blue" onAction="#onSaveSupabaseConfig"/>
             </VBox>
 
             <VBox styleClass="card" spacing="10" GridPane.columnIndex="1">

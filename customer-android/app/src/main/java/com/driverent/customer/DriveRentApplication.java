@@ -1,42 +1,23 @@
 package com.driverent.customer;
 
 import android.app.Application;
-import android.util.Log;
-
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.appcheck.FirebaseAppCheck;
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory;
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory;
+import android.content.Context;
 
 public class DriveRentApplication extends Application {
-    private static final String TAG = "DriveRentApp";
-    private static boolean firebaseAvailable = false;
+    private static DriveRentApplication instance;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        try {
-            if (FirebaseApp.getApps(this).isEmpty()) {
-                FirebaseApp app = FirebaseApp.initializeApp(this);
-                firebaseAvailable = (app != null);
-            } else {
-                firebaseAvailable = true;
-            }
-            if (firebaseAvailable) {
-                FirebaseAppCheck appCheck = FirebaseAppCheck.getInstance();
-                if (BuildConfig.DEBUG) {
-                    appCheck.installAppCheckProviderFactory(DebugAppCheckProviderFactory.getInstance());
-                } else {
-                    appCheck.installAppCheckProviderFactory(PlayIntegrityAppCheckProviderFactory.getInstance());
-                }
-            }
-        } catch (Exception e) {
-            Log.w(TAG, "Firebase not configured yet (running in Demo Preview mode): " + e.getMessage());
-            firebaseAvailable = false;
-        }
+        instance = this;
     }
 
-    public static boolean isFirebaseAvailable() {
-        return firebaseAvailable;
+    public static Context getAppContext() {
+        return instance != null ? instance.getApplicationContext() : null;
+    }
+
+    public static boolean isSupabaseConfigured() {
+        return BuildConfig.SUPABASE_URL != null && !BuildConfig.SUPABASE_URL.isBlank()
+                && BuildConfig.SUPABASE_PUBLISHABLE_KEY != null && !BuildConfig.SUPABASE_PUBLISHABLE_KEY.isBlank();
     }
 }

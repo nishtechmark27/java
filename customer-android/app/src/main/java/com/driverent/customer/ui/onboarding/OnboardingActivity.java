@@ -78,7 +78,7 @@ public class OnboardingActivity extends AppCompatActivity {
     }
 
     private void navigateNext() {
-        if (DriveRentRepository.get().isLiveFirebase() && DriveRentRepository.get().isLoggedIn()) {
+        if (DriveRentRepository.get().isLiveSupabase() && DriveRentRepository.get().isLoggedIn()) {
             startActivity(new Intent(this, MainActivity.class));
         } else {
             startActivity(new Intent(this, AuthActivity.class));
