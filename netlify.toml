@@ -5,3 +5,8 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"

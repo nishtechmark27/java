@@ -21,7 +21,6 @@ mobile-expo/.expo/
 WEEBSITE/node_modules/
 WEEBSITE/.next/
 WEEBSITE/.env.local
-WEEBSITE/public/downloads/
 
 # Credentials & Project Bindings (NEVER commit secrets)
 **/*service-account*.json
